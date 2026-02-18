@@ -1,0 +1,41 @@
+<!-- Header -->
+<nav class="navbar navbar-dark">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1">Bikini Bottom BnB</span>
+    <%= link_to 'Add Flat', new_flat_path, class: "btn btn-outline-primary"%>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="container my-5">
+  <h1 class="display-4 fw-bold mb-4">All our Fishy Flats (<%= @flats.count %>)</h1>
+
+  <div class="row g-4">
+    <% @flats.each do |flat| %>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="card-body overflow-hidden">
+          <h5 class="card-title fw-bold mb-2"><%= flat.name %></h5>
+          <p class="card-text text-muted mb-4"><%= flat.address %></p>
+          <%= image_tag 'house_1.png', class: "h-35 w-50" %>
+          <div class="d-flex align-items-center gap-4 text-muted">
+            <div class="d-flex align-items-center gap-2">
+              <span>🐟</span>
+              <span><%= flat.number_of_guests %></span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span>Barnacles</span>
+              <span><%= flat.price_per_night %></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <%= link_to 'More Info', flat_path(flat) %>
+          <%= link_to 'Edit', edit_flat_path(flat), class: "edit-link" %>
+        </div>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>

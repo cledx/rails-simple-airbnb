@@ -8,3 +8,205 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+/* =========================
+   UNDERWATER THEME
+   ========================= */
+
+@keyframes drift {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+
+
+body {
+  background: linear-gradient(180deg, #031d2b 0%, #042f45 60%, #063a55 100%);
+  color: #d8f3ff;
+  min-height: 100vh;
+}
+
+/* Headings feel brighter */
+h1 {
+  color: #e8fcff;
+  text-shadow:
+    0 0 8px rgba(120,220,255,0.6),
+    0 0 20px rgba(120,220,255,0.25);
+}
+
+h2, h3, h4, h5, h6 {
+  color: #e6fbff;
+  text-shadow: 0 0 6px rgba(120, 220, 255, 0.25);
+}
+
+/* Navbar / headers */
+.navbar.bg-white {
+  background: rgba(15, 70, 110, 0.55) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(140, 220, 255, 0.25) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  position: sticky;
+}
+
+/* Navbar text */
+.navbar .navbar-brand {
+  color: #e6fbff !important;
+  text-shadow: 0 0 6px rgba(120,220,255,0.25);
+}
+
+/* Cards = underwater glass panels */
+.card {
+  background: rgba(8, 45, 70, 0.45) !important;   /* darker glass */
+  border: 1px solid rgba(120, 220, 255, 0.12) !important; /* less "white frame" */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #e5f7fa;
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.45),
+    inset 0 0 25px rgba(140,220,255,0.08);
+  border-radius: 14px;
+  animation: drift 6s ease-in-out infinite;
+}
+
+/* Card footer */
+.card-body,
+.card-header,
+.card-footer {
+  background: transparent !important;
+}
+/* Muted text underwater style */
+.text-muted {
+  color: #9fd6e6 !important;
+}
+
+
+
+/* Links glow faintly */
+a {
+  color: #7de3ff;
+}
+
+a:hover {
+  color: #b8f2ff;
+  text-shadow: 0 0 6px rgba(120, 220, 255, 0.6);
+}
+
+/* Buttons = bioluminescent */
+.btn-primary {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  box-shadow: 0 0 12px rgba(0, 198, 255, 0.6);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 18px rgba(0, 198, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+  color: #7de3ff;
+  border-color: #7de3ff;
+}
+
+.btn-outline-primary:hover {
+  background: rgba(125, 227, 255, 0.15);
+}
+
+/* Form fields — dark ocean glass */
+.form-control {
+  background: rgba(5, 35, 60, 0.85);
+  border: 1px solid rgba(120, 220, 255, 0.25);
+  color: #e6fbff;
+}
+
+.form-control:focus {
+  background: rgba(5, 35, 60, 0.95);
+  border-color: #7de3ff;
+  box-shadow: 0 0 0 0.15rem rgba(125, 227, 255, 0.3);
+  color: #e6fbff;
+}
+
+/* Light section backgrounds (if any) */
+.bg-light {
+  background: rgba(8, 55, 85, 0.7) !important;
+}
+
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(120, 220, 255, 0.15);
+}
+
+.edit-link {
+    color:rgb(194, 194, 35)
+}
+
+/* ===== FORCE UNDERWATER TEXT COLOURS (wins against Bootstrap) ===== */
+
+/* Base text */
+html body {
+  color: #d8f3ff !important;
+}
+
+/* Headings */
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6 {
+  color: #e6fbff !important;
+}
+
+/* Paragraphs / spans / small text / labels */
+html body p,
+html body span,
+html body small,
+html body label,
+html body li {
+  color: inherit !important;
+}
+
+/* Links (Bootstrap tends to override these) */
+html body a,
+html body a:visited {
+  color: #7de3ff !important;
+}
+html body a:hover,
+html body a:focus {
+  color: #b8f2ff !important;
+  text-shadow: 0 0 6px rgba(120, 220, 255, 0.6);
+}
+
+/* Cards (Bootstrap sometimes sets dark text inside cards) */
+html body .card,
+html body .card-title,
+html body .card-text,
+html body .card-body,
+html body .card-footer {
+  color: #d8f3ff !important;
+}
+
+/* Muted text */
+html body .text-muted {
+  color: rgba(216, 243, 255, 0.7) !important;
+}
+
+/* Navbar brand + any navbar text */
+html body .navbar .navbar-brand,
+html body .navbar .nav-link {
+  color: #e6fbff !important;
+}
+
+/* If you're using navbar-light, Bootstrap forces dark text. Override it. */
+html body .navbar.navbar-light .navbar-brand,
+html body .navbar.navbar-light .nav-link {
+  color: #e6fbff !important;
+}
+
+.edit-link {
+    color:rgb(194, 194, 35) !important;
+}
